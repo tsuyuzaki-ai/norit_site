@@ -1,0 +1,3151 @@
+@charset "utf-8";
+
+
+/* -----------------------------------------------------
+基本
+----------------------------------------------------- */
+
+* {
+    letter-spacing: 0.05rem;
+    line-height: 1.5;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    font-family: 'A-OTF-GothicBBBPro-Medium';
+    src: url('../fonts/A-OTF-GothicBBBPro-Medium.otf') format('opentype');
+    // font-family: "A-OTF-GothicBBBPro-Medium", sans-serif;
+    overflow-x: hidden;
+    position: relative;
+
+    &.open {
+        overflow-y: hidden;
+        padding-right: 15px;
+    }
+}
+
+/* ページロード後にフェードインするアニメーション */
+body.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+a {
+    display: block;
+    color: #333;
+    text-decoration: none;
+    transition: .3s all ease-in-out;
+    cursor: pointer;
+
+    &:hover {
+        opacity: .7;
+    }
+}
+
+li {
+    list-style: none;
+}
+
+p {
+    color: #333;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* -----------------------------------------------------
+MIXIN
+----------------------------------------------------- */
+@mixin pc {
+    @media screen and (min-width: 769px) {
+        @content;
+    }
+}
+
+@mixin tb {
+    @media screen and (max-width: 1024px) {
+        @content;
+    }
+}
+
+@mixin sp {
+    @media screen and (max-width: 768px) {
+        @content;
+    }
+}
+
+@mixin flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+@mixin rem($size) {
+    font-size: ($size / 16) + rem;
+}
+
+@mixin center($max-width) {
+    display: block;
+    margin: 0 auto;
+    padding: 0 20px;
+    max-width: calc(#{$max-width + 40}px);
+}
+
+@mixin flexSp {
+    flex-direction: column;
+
+    &>div,
+    &>li {
+        width: 100% !important;
+    }
+}
+
+@mixin bg {
+    background-size: cover;
+    background-position: center;
+}
+
+@mixin max($width) {
+    @media screen and (max-width: #{$width}px) {
+        @content;
+    }
+}
+
+@mixin min($width) {
+    @media screen and (min-width: #{$width}px) {
+        @content;
+    }
+}
+
+@mixin blue {
+    background: linear-gradient(to right, #489FB2, #487DB2);
+}
+
+@mixin gray {
+    background: linear-gradient(to right, #eee, #fff);
+}
+
+@mixin midashi {
+    font-family: "A-OTF-MidashiGoPro-MB31", sans-serif;
+}
+
+
+
+
+/* -----------------------------------------------------
+ヘッダー
+----------------------------------------------------- */
+
+
+#header {
+    padding: 30px 0;
+    transition: .3s ease-in-out all;
+    position: fixed;
+    // width: 100vw;
+    width: 100%;
+    z-index: 10;
+
+    @include sp {
+        width: 100vw;
+    }
+
+    .logo a {
+        position: relative;
+
+        img.black {
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all .3s ease-in-out;
+        }
+    }
+
+
+    &.scroll {
+        padding: 15px 0;
+        background-color: #fff;
+        border-bottom: solid #ccc 1px;
+
+        .headerWrap {
+            .logo a {
+                img.black {
+                    opacity: 1;
+                }
+            }
+
+            .right {
+                .headerNav {
+                    ul li a {
+                        color: #333
+                    }
+                }
+
+                .ham {
+                    span {
+                        background: #333
+                    }
+                }
+            }
+        }
+
+        &.open {
+            .headerWrap {
+                .logo a {
+                    img.black {
+                        opacity: 0;
+                    }
+                }
+
+                .right {
+                    .headerNav {
+                        ul li a {
+                            color: #fff;
+                        }
+                    }
+
+                    .ham {
+                        span {
+                            background: #fff;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+
+
+
+    .headerWrap {
+        @include center(1120);
+        @include flex;
+        align-items: center;
+        position: relative;
+        z-index: 40;
+
+        @include min (1280) {
+            max-width: 100%;
+            padding-right: 130px;
+            padding-left: 130px;
+        }
+
+        @include sp {
+            padding: 0 35px 0 20px;
+        }
+
+        .right {
+            @include flex;
+            align-items: center;
+
+            .headerNav {
+                ul {
+                    @include flex;
+
+                    @media screen and (max-width: 1000px) {
+                        display: none;
+                    }
+
+                    li {
+                        a {
+                            padding: 10px 0;
+                            margin: 0 18px;
+                            font-weight: bold;
+                            color: #fff;
+                            letter-spacing: 0.1rem;
+                            transition: unset;
+
+
+                            >span:nth-child(2) {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+
+                .search {
+                    // visibility: hidden;
+                    display: none;
+                    opacity: 0;
+                    height: 0;
+                    width: 0;
+
+                }
+            }
+
+            .ham {
+                cursor: pointer;
+                height: 20px;
+                width: 20px;
+                position: relative;
+                margin-left: 50px;
+                min-width: 20px;
+
+                span {
+                    position: absolute;
+                    height: 3px;
+                    width: 100%;
+                    background: #fff;
+
+                    &:nth-child(1) {
+                        top: 0px
+                    }
+
+                    &:nth-child(2) {
+                        top: 50%;
+                        transform: translateY(-50%);
+                    }
+
+                    &:nth-child(3) {
+                        bottom: 0px
+                    }
+
+                }
+            }
+        }
+
+    }
+
+    .mask {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+
+        @include blue;
+        @include bg;
+        position: fixed;
+        height: 100vh;
+        width: 100vw;
+        z-index: 20;
+        top: 0;
+    }
+
+
+    /* -----------------------------------------------------
+ハンバーガーメニュー 開いている時
+----------------------------------------------------- */
+
+    &.open {
+        transition: unset;
+        overflow-y: scroll;
+        // padding: 0;
+
+
+        .headerWrap {
+            height: 100vh;
+            position: relative;
+            flex-wrap: nowrap;
+            align-items: unset;
+
+            .logo {
+                min-width: 200px;
+                position: relative;
+                top: 10px;
+
+                a {
+                    display: inline-block;
+                }
+            }
+
+            .right {
+
+                flex-wrap: nowrap;
+                align-items: unset;
+
+                .headerNav {
+                    position: relative;
+                    top: calc(20vh - 10px);
+
+                    ul {
+                        justify-content: flex-start;
+                        // margin-bottom: 40px;
+                        // display: block;
+
+
+
+                        li {
+                            width: 30%;
+
+                            a {
+                                padding: 0;
+                                margin: 0 0 30px;
+
+
+                                >span:nth-child(1) {
+                                    @include rem(40);
+                                    padding: 0;
+                                    letter-spacing: 0.2rem;
+                                    line-height: 1.1;
+
+                                    span {
+                                        line-height: 1.1;
+                                        transition-delay: .8s;
+
+                                        .letter_creative {
+                                            transition-delay: .01s;
+                                        }
+                                    }
+                                }
+
+                                >span:nth-child(2) {
+                                    @include rem(14);
+                                    display: block;
+                                    margin-top: 5px;
+
+                                    span {
+                                        transition-delay: .3s;
+                                    }
+                                }
+
+                                &>span {
+                                    overflow: hidden;
+                                    display: block;
+                                }
+
+                                &>span>span {
+                                    position: relative;
+                                    top: 100px;
+                                    transition: cubic-bezier(0.32, 0.88, 0.37, 0.91) top .5s;
+
+                                    &.active {
+                                        top: 0;
+                                    }
+
+                                }
+
+                            }
+                        }
+
+                        @media screen and (max-width: 1040px) {
+                            display: flex;
+                            flex-wrap: wrap;
+
+                            li {
+                                width: 45%;
+                            }
+
+                            .letter_creative {
+                                transition-delay: .1s;
+                                display: none;
+                            }
+
+                        }
+                    }
+
+                    .search {
+                        padding: 0 0 160px;
+
+                        transition: all ease-in-out .5s;
+                        opacity: 0;
+                        height: auto;
+                        width: auto;
+
+                        cursor: pointer;
+                        display: inline;
+
+                        &.active {
+                            opacity: 1;
+                        }
+
+                        h3 {
+                            color: #fff;
+                            margin-bottom: 20px;
+
+                            span {
+
+                                // overflow: hidden;
+                                // display: block;
+                                span {
+                                    display: block;
+                                    // position: relative;
+                                    // top: 100px;
+                                    // transition: cubic-bezier(0.32, 0.88, 0.37, 0.91) top .5s;
+
+                                    // &.active {
+                                    //     top: 0;
+                                    // }
+
+                                    &.en {
+                                        @include rem(40);
+                                    }
+
+                                    &.ja {
+                                        @include rem(14);
+                                    }
+                                }
+                            }
+
+                        }
+
+                        form {
+                            border: #ccc solid 1px;
+                            background: #fff;
+                            @include flex;
+                            justify-content: space-between;
+
+                            input {
+                                padding: 10px;
+                                width: calc(100% - 70px);
+
+
+                                &::placeholder {
+                                    color: #ccc;
+                                }
+                            }
+
+                            button {
+                                width: 70px;
+                                color: #fff;
+                                background: #666;
+                            }
+                        }
+                    }
+                }
+
+                .ham {
+                    position: relative;
+                    // top: 40px;
+                    top: 10px;
+                    // left: -8px;
+
+                    span {
+
+                        &:nth-child(1) {
+                            top: 50%;
+                            transform: rotate(-45deg);
+                        }
+
+                        &:nth-child(2) {
+                            top: 50%;
+                            width: 0;
+                        }
+
+                        &:nth-child(3) {
+                            top: 50%;
+                            transform: rotate(45deg);
+
+                        }
+                    }
+                }
+
+            }
+
+            @include sp {
+                flex-direction: column;
+                justify-content: flex-start;
+
+                // height: unset;
+                .logo {
+                    top: unset;
+                    margin-bottom: 60px;
+                }
+
+                .right {
+                    flex-direction: column-reverse;
+                    justify-content: flex-start;
+                    position: relative;
+
+                    .headerNav {
+                        top: unset;
+
+                        ul {
+                            li {
+                                margin-right: 5px;
+
+                                a {
+                                    margin-bottom: 20px;
+
+                                    >span:nth-child(1) {
+                                        @include rem(32);
+                                    }
+
+                                    >span:nth-child(2) {
+                                        // display: none;
+                                    }
+
+
+                                }
+                            }
+                        }
+                    }
+
+                    .ham {
+                        // top: unset;
+                        position: absolute;
+                        top: -85px;
+                        right: 0;
+                    }
+
+                    .search {
+                        h3 {
+                            .en {
+                                font-size: 2rem !important;
+                            }
+
+                            // .ja {
+                            //     display: none !important;
+                            // }
+                        }
+                    }
+
+                }
+
+
+            }
+        }
+
+        .mask {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+
+
+    }
+
+}
+
+
+/* -----------------------------------------------------
+メインビジュアル
+----------------------------------------------------- */
+
+#mv {
+    position: relative;
+
+    ul.projects {
+        li {
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            @include bg;
+
+            .mask {
+                position: absolute;
+                background: #000;
+                opacity: 0.2;
+                height: 100%;
+                width: 100%;
+            }
+
+            .mv_title {
+                @include center(980);
+                position: relative;
+                top: 50vh;
+                transform: translateY(-50%);
+
+
+
+                @include min (1280) {
+                    max-width: 100%;
+                    padding-right: 130px;
+                    padding-left: 130px;
+                }
+
+                @media screen and (max-width: 1279px) {
+                    top: 48vh;
+                    // padding-right: 130px;
+                    // padding-left: 130px;
+                }
+
+                @media screen and (max-width: 1024px) {
+                    padding-left: 30px;
+                }
+
+
+                * {
+                    color: #fff;
+                    letter-spacing: 0.1rem;
+                }
+
+                .cat {
+                    @include rem(14);
+                    margin-bottom: 10px;
+                }
+
+                .title {
+                    @include rem(28);
+                    font-weight: normal;
+
+                    @include sp {
+                        @include rem(24);
+                        font-weight: bold;
+
+                    }
+                }
+            }
+        }
+    }
+
+    ul.topics {
+        bottom: 40px;
+        width: 100%;
+        display: table;
+        background: #fff;
+        position: relative;
+        left: 40px;
+        bottom: 90px;
+        z-index: 5;
+
+        @include min (1280) {
+            left: 120px;
+        }
+
+
+
+        &::after {
+            content: "";
+            width: 100vw;
+            height: 100%;
+            background: #fff;
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            transform: translateY(-50%);
+        }
+
+        li a {
+            @include flex;
+            justify-content: flex-start;
+            padding: 12px 30px 12px 10px;
+
+
+
+
+            p {
+
+                @include flex;
+                align-items: center;
+
+                &.cat,
+                &.date {
+                    @include rem(11);
+                    font-weight: bold;
+                    padding-right: 20px;
+                    border-right: solid 1px #aaa;
+                    margin-right: 20px;
+                    margin-top: 1px;
+                    letter-spacing: 0
+                }
+
+                &.cat {
+                    letter-spacing: 0.05rem;
+                }
+
+                &.title {
+                    @include rem(13);
+                }
+            }
+
+        }
+
+        @include sp {
+            display: block;
+            padding-left: 10px;
+
+            li a {
+
+                .cat,
+                .date {
+                    padding-right: 15px !important;
+                    margin-right: 15px !important;
+                }
+
+                .date {
+                    border-right: none !important;
+                }
+
+                .title {
+                    margin-top: 5px;
+                    white-space: nowrap;
+                }
+
+            }
+        }
+    }
+
+    // 詳細ページはタグ追加
+    &.single {
+        ul.projects {
+            li {
+                height: 600px;
+
+                h2.mv_title {
+                    top: 330px;
+
+                    .title {
+                        margin-bottom: 20px;
+                    }
+                }
+
+                ul.tag {
+                    @include flex();
+                    justify-content: flex-start;
+
+                    li {
+                        height: unset;
+                        width: unset;
+                        @include rem(12);
+                        margin-right: 10px;
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+#sticky {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+
+    @include sp {
+        top: unset;
+        transform: unset;
+        bottom: 20px;
+    }
+}
+
+
+/* -----------------------------------------------------
+トップページ
+----------------------------------------------------- */
+
+#topPage {
+    max-width: 100%;
+    overflow: hidden;
+
+
+
+
+    #project {
+        margin-bottom: 120px;
+
+        .secTitle {
+            margin-bottom: 80px;
+
+            @include sp {
+                margin-bottom: 50px
+            }
+        }
+
+        .list {
+            @include flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+
+            li {
+                width: 31%;
+                margin-bottom: 60px;
+
+                .image {
+                    width: 100%;
+                    height: calc(100% / 3 * 2);
+                    @include bg;
+                    margin-bottom: 20px;
+                    object-fit: contain;
+                }
+
+                .cat {
+                    color: #487DB2;
+                    @include rem(10);
+                    padding: 2px 10px;
+                    border: solid 1px #487DB2;
+                    border-radius: 50px;
+                    display: inline-block;
+                    margin-bottom: 20px;
+                    letter-spacing: 0;
+                }
+
+                .title {
+                    @include midashi;
+                    @include rem(18);
+                    font-weight: bold;
+                    letter-spacing: 0;
+                    margin-bottom: 10px;
+
+                    @include sp {
+                        font-weight: normal;
+                    }
+                }
+
+                .tag {
+                    text-align: left;
+
+                    a {
+                        color: #487DB2;
+                        // @include rem(10);
+                        @include rem(14);
+                        // display: inline-block;
+
+                        &:not(:last-child) {
+                            margin-right: 5px;
+                            margin-bottom: 5px;
+                        }
+                    }
+                }
+
+                @include sp {
+                    width: 48%;
+                    margin-bottom: 40px;
+
+                    .image,
+                    .cat,
+                    .title {
+                        margin-bottom: 15px;
+                    }
+
+                    .title {
+                        @include rem(16);
+                        margin-bottom: 10px;
+                    }
+
+                }
+            }
+        }
+
+    }
+
+    #about {
+        position: relative;
+        max-height: 884px;
+        margin-bottom: 90px;
+
+        @include sp {
+            margin-bottom: 180px;
+        }
+
+        &>div {
+            position: absolute
+        }
+
+        .bg {
+            @include blue;
+            width: calc(100%*835/1200);
+            max-height: 750px;
+            right: 0;
+            top: 125px;
+        }
+
+        .img {
+            width: calc(100%*650/1200);
+            max-height: 760px;
+            overflow: hidden;
+            background-image: url(../img/top/about_bg.png);
+            @include bg;
+        }
+
+        .about {
+            max-width: 790px;
+            max-height: 650px;
+            top: 40px;
+            right: calc(50vw - 490px);
+            background: #fff;
+            padding: 60px 0;
+
+
+            overflow: hidden;
+            position: absolute;
+
+            width: calc(100%*650/1200) !important;
+
+
+
+            &.active {
+                padding: 60px 70px;
+
+
+                @media screen and (max-width: 1100px) {
+                    width: 70% !important;
+                    max-height: 480px;
+                }
+
+                @include sp {
+                    width: 90% !important;
+                    padding: 20px 30px;
+                    left: 5%;
+                    margin-right: 5%;
+
+                    .text {
+                        @include rem(16);
+                        margin-bottom: 20px;
+                    }
+                }
+            }
+
+
+
+
+
+            @include sp {
+                padding: 5% 6%;
+            }
+
+            h3 {
+                @include rem(35);
+                margin-bottom: 30px;
+            }
+
+            .text {
+                @include rem(28);
+                font-weight: bold;
+                @include midashi;
+                margin-bottom: 60px;
+            }
+
+            .link {
+                @include flex;
+                align-items: center;
+                justify-content: flex-start;
+
+                &:hover {
+                    opacity: 1;
+                }
+
+
+                a {
+                    color: #487DB2;
+
+                    &:hover {
+                        opacity: 1 !important;
+                    }
+
+                    &.white {
+                        &:hover {
+                            opacity: 1 !important;
+                        }
+                    }
+                }
+
+                .btn {
+                    margin: 0 30px 0 0;
+
+                    @include sp {
+                        margin: 0 10px 0 0;
+
+                    }
+                }
+
+                &:hover {
+
+                    a,
+                    .btn {
+                        opacity: 1;
+                    }
+                }
+            }
+
+            @media screen and (max-width: 1100px) {
+                right: 60px;
+
+                h3 {
+                    margin-bottom: 20px;
+
+                    @include sp {
+                        margin-bottom: 10px
+                    }
+                }
+
+                .text {
+                    @include rem(20);
+                    margin-bottom: 40px;
+                }
+
+                .link {
+                    flex-wrap: nowrap;
+                }
+            }
+
+
+        }
+
+
+
+
+
+    }
+
+    #news {
+        margin-bottom: 114px;
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        ul.links {
+            margin-bottom: 60px;
+
+            li {
+                // background: #eee;
+
+                a {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    padding: 30px 40px;
+                    border-bottom: solid 1px #ccc;
+
+                    position: relative;
+
+                    @include sp {
+                        padding: 30px 0;
+
+                        .text {
+                            margin-right: 10px;
+                        }
+                    }
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        display: block;
+                        height: 100%;
+
+                        width: 0;
+                        @include gray;
+                        @include bg;
+                        z-index: -1;
+                        left: 0;
+                        bottom: 0;
+                        transition: all ease-in-out .3s;
+
+                    }
+
+                    &:hover {
+                        opacity: 1;
+
+                        &::after {
+                            width: 100%;
+
+                        }
+                    }
+
+                    .text {
+                        .info {
+                            margin-bottom: 20px;
+
+                            span {
+                                @include rem(10);
+
+                                &.cat {
+                                    @include blue;
+                                    color: #fff;
+                                    padding: 2px 5px;
+                                    margin-left: 15px;
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+    #works {
+        margin-bottom: 105px;
+
+        h2 {
+            margin-bottom: 80px;
+
+            @include sp {
+                margin-bottom: 40px
+            }
+        }
+
+        ul.links {
+            @include flex;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+
+            li {
+                width: 31%;
+
+                @include sp {
+                    width: 48%;
+                }
+
+                a {
+                    margin-bottom: 32px;
+
+                    .img {
+                        margin-bottom: 10px;
+                        @include bg;
+                        background-size: 100%;
+                        transition: all 1s cubic-bezier(0.3, 1, 0.05, 1);
+                    }
+
+                    &:hover {
+                        opacity: 1;
+
+                        .img {
+                            background-size: 105%;
+                        }
+                    }
+
+                    .title {
+                        @include rem(10);
+                    }
+                }
+            }
+        }
+
+    }
+
+    #umamy {
+        @include bg;
+        height: 430px;
+        position: relative;
+        margin-bottom: 20px;
+
+        .bg {
+            overflow: hidden;
+            position: absolute;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+
+            &::before {
+                content: "";
+                @include blue;
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                right: 0;
+                top: 0;
+                z-index: 10;
+                transition: all 1.5s cubic-bezier(0.3, 1, 0.05, 1);
+            }
+
+            img {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+                transform: scale(1.1);
+                transition: all 1.5s cubic-bezier(0.3, 1, 0.05, 1);
+
+            }
+        }
+
+        &.active {
+            .bg {
+                img {
+                    transform: scale(1);
+                }
+
+                &::before {
+                    width: 0;
+                }
+
+            }
+
+        }
+
+        .wrap {
+            padding-top: 77px;
+
+
+
+            .title {
+                @include rem(21);
+                color: #fff;
+                @include midashi;
+                letter-spacing: 0.2rem;
+                position: relative;
+                z-index: 2;
+            }
+
+            .logo,
+            .black {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .logo {
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .black {
+                bottom: 66px;
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+
+        }
+
+        .mask {
+            @include bg;
+            background: #ffffff30;
+            backdrop-filter: blur(5px);
+            /* 背景をぼかす */
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+
+        }
+
+        &:hover {
+            .mask {
+
+                width: 100%;
+            }
+        }
+    }
+
+
+}
+
+/* -----------------------------------------------------
+お問い合わせとフッター
+----------------------------------------------------- */
+#contact {
+    padding: 120px 0;
+    @include blue;
+
+    @include sp {
+        padding: 80px 0
+    }
+
+    .wrap {
+        @include center(740);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include min (1280) {
+            max-width: 100%;
+            padding-right: 130px;
+            padding-left: 130px;
+        }
+
+        h2 {
+            display: block;
+
+            img {
+                margin-bottom: 3px;
+            }
+
+            .title {
+                color: #fff;
+                margin-bottom: 10px;
+            }
+        }
+
+        .ja {
+            @include rem(14);
+            line-height: 2;
+            color: #fff;
+        }
+
+        .btn {
+            margin: 0;
+        }
+
+        @include sp {
+            flex-direction: column;
+
+            .ja {
+                margin-bottom: 40px;
+            }
+        }
+    }
+}
+
+#footer {
+    padding: 38px 53px;
+
+    @include min (1280) {
+        padding: 38px 0;
+    }
+
+    .wrap {
+        @include min (1280) {
+            max-width: 100%;
+            padding-right: 130px;
+            padding-left: 130px;
+        }
+    }
+
+
+    @include sp {
+        padding: 38px 0;
+    }
+
+    .flex {
+        @include flex;
+        margin-bottom: 134px;
+
+
+        @include max(1024) {
+            margin-bottom: 40px;
+        }
+
+        .navWrap {
+            @include flex;
+            justify-content: flex-start;
+
+            @include min (1280) {
+                justify-content: space-between;
+                width: 35%;
+            }
+
+            nav {
+                margin-right: 30px;
+
+                li {
+                    a {
+                        margin-bottom: 15px;
+                        @include rem(11);
+                    }
+                }
+
+                &.sns {
+                    .name {
+                        margin-bottom: 15px;
+                        @include rem(11);
+                    }
+                }
+            }
+        }
+
+
+
+        .group {
+            .name {
+                margin-bottom: 20px;
+                @include rem(11);
+            }
+
+            ul {
+                @include flex;
+                align-items: center;
+
+                li:not(:last-child) {
+                    margin-right: 30px;
+                }
+
+                li {
+                    margin-bottom: 20px;
+                }
+            }
+        }
+
+        @media screen and (max-width: 1100px) {
+            flex-direction: column;
+
+            .logo {
+                margin-bottom: 40px;
+            }
+
+            ul {
+                margin-bottom: 20px;
+
+                li {
+                    margin-bottom: 0;
+                }
+            }
+
+            .group {
+                ul {
+                    justify-content: flex-start;
+                }
+            }
+        }
+    }
+}
+
+
+
+
+
+/* -----------------------------------------------------
+共通
+----------------------------------------------------- */
+
+
+
+body {
+    // background: #ccc;
+    position: relative;
+}
+
+.jakarta {
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.wrap {
+    @include center(980);
+}
+
+#topPage .wrap {
+    @include min (1280) {
+        max-width: 100%;
+        padding-right: 130px;
+        padding-left: 130px;
+    }
+}
+
+.secTitle {
+    @include flex();
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    .title {
+        @include pc {
+            min-width: 340px;
+        }
+
+        span {
+            display: block;
+
+            &.big {
+                @include rem(35);
+                letter-spacing: 0;
+            }
+
+            &.small {
+                @include rem(13);
+                color: #487DB2
+            }
+        }
+    }
+
+    .ja {
+        @include rem(14);
+        line-height: 1.8;
+
+        @include pc {
+            margin-top: 10px;
+        }
+    }
+}
+
+.btn {
+    @include blue;
+    color: #fff;
+    text-align: center;
+    @include rem(14);
+    position: relative;
+    margin: 0 auto;
+
+    &::after {
+        content: "";
+        height: 7px;
+        width: 20px;
+        border-right: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+        top: 50%;
+        transform: skew(40deg) translateY(-50%);
+        position: absolute;
+    }
+
+    &.square {
+        max-width: 400px;
+        padding: 20px 0;
+        letter-spacing: 0.1rem;
+        border: solid 1px #487DB2;
+
+
+        &::after {
+            // right: 60px;
+            right: 40px;
+            transition: all ease-in-out .3s;
+        }
+
+        &:hover {
+            opacity: 1;
+
+            // &::after {
+            //     width: 50px;
+            //     right: 30px;
+
+            // }
+        }
+
+        &.white {
+            border: solid 1px #487DB2;
+            color: #487DB2;
+            background: #fff;
+
+            &::after {
+                border-right: solid 1px #487DB2;
+                border-bottom: solid 1px #487DB2;
+            }
+        }
+    }
+
+    &.circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 100px;
+
+        @include sp {
+            width: 70px;
+            height: 70px;
+        }
+
+
+        &::after {
+            left: 50%;
+            transform: translate(-65%, -65%) skew(40deg);
+        }
+
+        &.mini {
+            transition: all ease-in-out .3s;
+            border: solid 1px #487DB2;
+
+            width: 40px;
+            height: 40px;
+
+            &::after {
+                height: 5px;
+                width: 15px;
+            }
+        }
+
+        &.white {
+
+            background: #fff;
+            border: solid 1px #487DB2;
+
+            &::after {
+                border-right: 1px solid #487DB2;
+                border-bottom: 1px solid #487DB2;
+            }
+        }
+
+        &.clear {
+            background: none;
+            border: solid 1px #fff;
+
+            &:hover {
+                background: #fff;
+
+                &::after {
+                    border-right: solid 1px #487DB2;
+                    border-bottom: solid 1px #487DB2;
+                }
+            }
+        }
+    }
+}
+
+.squareWrap {
+    position: relative;
+    height: 63px;
+    max-width: 400px;
+    margin: 0 auto;
+
+    >a {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 1;
+        transition: opacity 0.3s ease-in-out;
+
+        &.white {
+            opacity: 0;
+        }
+    }
+
+    &:hover>a:not(.white) {
+        opacity: 0;
+    }
+
+    &:hover>a.white {
+        opacity: 1;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+.circleWrap {
+    position: relative;
+    height: 100px;
+    width: 100px;
+    margin-right: 30px;
+
+    @include sp {
+        height: 70px;
+        width: 70px;
+    }
+
+    >a {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 1;
+        transition: opacity 0.3s ease-in-out;
+
+        &.white {
+            opacity: 0;
+        }
+    }
+
+
+    &:hover>a:not(.white) {
+        opacity: 0;
+    }
+
+    &:hover>a.white {
+        opacity: 1;
+    }
+
+    @include sp {
+        margin-right: 10px;
+
+        +a {
+            font-size: 14px;
+            white-space: nowrap;
+        }
+    }
+}
+
+
+
+
+
+
+
+
+.circleWrap.mini {
+    position: relative;
+    height: 40px;
+    width: 40px;
+
+    >div {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: opacity 0.3s ease-in-out;
+        /* 透明度のトランジションを設定 */
+    }
+
+    >div.white {
+        opacity: 1;
+    }
+
+    >div:not(.white) {
+        opacity: 0;
+    }
+}
+
+
+
+
+a .right .btn {
+    transition: opacity 0.5s ease-in-out;
+    /* トランジションの時間を調整 */
+}
+
+a:hover .btn {
+    &.white {
+        opacity: 0;
+        /* 白色要素は透明に */
+    }
+
+    &:not(.white) {
+        opacity: 1;
+        /* 白色でない要素は表示 */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+a.black {
+    color: #fff;
+    background: #000;
+    display: table;
+    margin: 0 auto;
+    @include rem(13);
+    padding: 16px 25px;
+    border-radius: 50px;
+    white-space: nowrap;
+
+    img {
+        margin-bottom: 3px;
+        margin-left: 5px;
+    }
+
+    @include sp {
+        padding: 16px 35px 16px 25px;
+    }
+}
+
+.open #sticky {
+    position: relative;
+    right: 15px !important;
+}
+
+
+
+/* --------------------------------------------------------------------
+MVスライド(プロジェクトページ)
+-------------------------------------------------------------------- */
+
+
+#mv {
+    cursor: pointer;
+
+    .projects {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            @include blue;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transition: all 1.5s cubic-bezier(0.3, 1, 0.05, 1);
+            left: 0;
+        }
+
+        &.active {
+            &::before {
+                left: 100vw;
+            }
+        }
+
+        .slick-slide {
+            opacity: 1 !important;
+            overflow: hidden;
+            position: relative;
+
+            .image,
+            .image img {
+                transition-delay: 1.5s;
+            }
+
+            .scale {
+                transform: scale(1);
+                height: 100%;
+                transition-delay: 2s;
+                transition: transform 10s cubic-bezier(0.3, 1, 0.05, 1);
+            }
+
+            .image {
+                transform: translateX(-100vw);
+                overflow: hidden;
+
+                img {
+                    transform: translateX(80vw);
+                }
+            }
+
+            &.slick-active {
+                z-index: 2;
+
+                .image,
+                .image img {
+                    transition-delay: 0s;
+                    transition-duration: 0.5s;
+                    transform: translateX(0%);
+                    transition: transform 1.5s cubic-bezier(0.3, 1, 0.05, 1);
+                }
+
+                .scale {
+                    transform: scale(1.07);
+                    transition-delay: 2.5s;
+                    transition: transform 30s cubic-bezier(0.3, 1, 0.05, 1);
+                }
+
+                .mask {
+                    display: inline !important;
+                }
+
+
+            }
+
+            .mask {
+                display: none !important;
+            }
+
+            // 画像を要素いっぱいに広げる
+            .image {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+
+            // テキストが横から出てくる
+            .cat,
+            .title {
+                opacity: 0;
+                color: #ffffff01;
+                transition: all ease-in-out 1s;
+                // transition-delay: .5s;
+            }
+
+            &.slick-active {
+
+                .cat,
+                .title {
+                    color: #fff;
+                    opacity: 1;
+                    transition-delay: 0s;
+
+                    position: relative;
+                    display: block;
+                    width: fit-content;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        // background: #fff;
+                        background: linear-gradient(to right, #489FB2, #487DB2);
+                        height: 100%;
+                        top: 0;
+                        left: 0; // 初期位置を指定
+                        width: 0;
+
+                        animation-name: whiteLine;
+                        animation-fill-mode: forwards;
+                        animation-duration: 1s;
+                        animation-timing-function: ease;
+                        animation-delay: 0s;
+                        animation-direction: normal;
+                    }
+
+                    @keyframes whiteLine {
+                        0% {
+                            width: 0;
+                            left: 0;
+                            right: auto;
+                        }
+
+                        50% {
+                            width: 100%;
+                            left: 0;
+                            right: auto;
+                        }
+
+                        50.1% {
+                            left: auto;
+                            right: 0;
+                        }
+
+                        100% {
+                            width: 0;
+                            left: auto;
+                            right: 0;
+                        }
+                    }
+
+                }
+            }
+
+            a:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+
+    // 詳細ページのMVはアニメーションさせない
+    &.single {
+        .projects {
+            &::before {
+                content: none;
+            }
+
+            li {
+                position: relative;
+
+                .image {
+                    height: 100%;
+                    overflow: hidden;
+
+                    img {
+                        object-fit: cover;
+                        height: 100%;
+                        width: 100%;
+                    }
+                }
+
+                .mask {
+                    top: 0;
+                    height: 100%;
+                }
+
+
+                .mv_title {
+                    position: absolute;
+
+                    .cat,
+                    .title {
+                        opacity: 1;
+                    }
+                }
+            }
+
+
+
+
+        }
+    }
+}
+
+
+
+
+
+
+
+/* --------------------------------------------------------------------
+TOPICSスライド
+-------------------------------------------------------------------- */
+#mv {
+    .topics {
+        position: relative;
+        padding: 0 20px;
+
+        .slick-arrow {
+            display: none !important;
+        }
+
+        .slick-list {
+            max-width: 1020px !important;
+        }
+
+    }
+}
+
+
+/* ------------------------------------------------------
+ローディング
+------------------------------------------------------ */
+#loading {
+    width: 100vw;
+    height: 100vh;
+    transition: all 1s;
+    background: #e0edf4;
+    background-size: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 100px;
+    height: 100px;
+    margin: 200px auto;
+    background-color: #fff;
+    border-radius: 100%;
+    animation: sk-scaleout 1.0s infinite ease-in-out;
+}
+
+@keyframes sk-scaleout {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1.0);
+        opacity: 0;
+    }
+}
+
+.loaded {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* -----------------------------------------------------
+404ページ
+----------------------------------------------------- */
+#errorPage {
+    .wrap {
+        padding: 80px 20px;
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        p {
+            margin-bottom: 50px;
+        }
+
+        .squareWrap {
+            margin: 0;
+        }
+    }
+
+
+
+    @media screen and (min-width: 1280px) {
+        .wrap {
+            max-width: 100%;
+            padding-right: 130px;
+            padding-left: 130px;
+        }
+    }
+
+    @include sp {
+        .wrap {
+            padding: 20px;
+
+            h2 {
+                margin-bottom: 30px;
+                @include rem(20);
+            }
+
+            p {
+                margin-bottom: 30px;
+            }
+
+            .squareWrap {
+                margin: 0;
+            }
+        }
+
+    }
+}
+
+
+
+/* -----------------------------------------------------
+詳細ページ共通
+----------------------------------------------------- */
+.singlePage {
+    #content {
+
+
+        [style="flex-basis:20%"] p {
+            color: #487DB2;
+            font-weight: bold;
+            @include rem(28);
+            line-height: 1;
+
+            // Outlineとかの追従
+            @include min(782) {
+                position: relative;
+                top: auto;
+                transition: top 0.3s ease;
+                padding: 5px;
+
+                &.fixed {
+                    position: fixed; // スクロール時に追従
+                    top: 140px; // 固定位置
+                    background: #fff;
+                    transition: all ease-in-out .3s;
+                    z-index: 2; // 他の要素より前面に配置
+
+                }
+            }
+
+            // Outlineとかの追従
+        }
+
+
+
+
+
+        h2,
+        p {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            @include rem(22);
+        }
+
+        p {
+            @include rem(14);
+            line-height: 2;
+            text-align: justify;
+        }
+
+        figcaption {
+            @include rem(10);
+        }
+
+        .content {
+            a {
+                display: inline-block;
+                text-decoration: underline;
+            }
+        }
+
+        @include sp {
+            .wp-block-columns {
+                gap: 0;
+            }
+
+            .box {
+                margin-bottom: 50px;
+            }
+        }
+    }
+}
+
+/* -----------------------------------------------------
+Project詳細ページ
+----------------------------------------------------- */
+#projectSinglePage {
+    #content {
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+
+    #mv {
+        cursor: unset;
+
+        .tag li {
+            cursor: pointer;
+        }
+    }
+
+    .box {
+        margin-bottom: 100px;
+    }
+}
+
+/* -----------------------------------------------------
+Works詳細ページ
+----------------------------------------------------- */
+#worksSinglePage {
+    #content {
+        padding-top: 60px;
+        padding-bottom: 100px;
+    }
+
+    .box {
+        padding-bottom: 40px;
+        margin-bottom: 40px;
+        border-bottom: solid 1px #bfbfbf;
+    }
+
+    .worksSlide {
+        position: relative;
+        margin-bottom: 20px;
+
+        .slick-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 94px;
+            width: 94px;
+            background-position: center;
+            background-size: 100%;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .prev-arrow {
+            background-image: url(../img/common/works_left.png);
+            left: 0;
+        }
+
+        .next-arrow {
+            background-image: url(../img/common/works_right.png);
+            right: 0;
+        }
+
+        .slick-list {
+            margin: 0 120px;
+
+            /* 画像を中央に配置 */
+            /* 高さも親要素に合わせる */
+            .slick-slide {
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                width: 100%;
+                height: 576px;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center;
+
+                }
+            }
+        }
+
+    }
+
+    .thumbnails {
+        display: flex;
+        justify-content: space-between;
+        padding: 0;
+        list-style: none;
+        margin: 0 120px 70px;
+
+        li {
+            cursor: pointer;
+            width: 11%;
+            height: 72px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                opacity: 0.7;
+                transition: opacity 0.3s;
+                object-fit: cover;
+            }
+
+            &:hover img {
+                opacity: 1;
+                /* ホバー時にサムネイルの透明度を変える */
+            }
+        }
+
+    }
+
+    h2.pageTitle {
+        margin-bottom: 60px;
+
+        span {
+            text-align: center;
+            display: table;
+            margin: 0 auto;
+
+            &.big {
+                margin-bottom: 20px;
+                @include rem(34);
+            }
+
+            &.small {
+                @include rem(14);
+            }
+        }
+    }
+
+    .tags {
+        display: flex;
+        margin-bottom: 60px;
+        flex-wrap: wrap;
+
+        li a {
+            margin-right: 10px;
+            padding: 5px 10px;
+            border: solid #333 1px;
+            border-radius: 5px;
+            @include rem(10);
+            margin-bottom: 10px;
+        }
+    }
+
+
+    @include sp {
+
+        #content {
+            padding-top: 40px;
+            padding-bottom: 70px;
+        }
+
+        .box {
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .worksSlide {
+            margin-bottom: 10px;
+
+            .slick-arrow {
+                height: 30px;
+                width: 30px;
+            }
+
+            .prev-arrow {
+                left: 10px;
+            }
+
+            .next-arrow {
+                right: 10px;
+            }
+
+            .slick-list {
+                margin: 0;
+
+                .slick-slide {
+                    height: 248px;
+                }
+            }
+
+        }
+
+        .thumbnails {
+            margin: 0 0 40px;
+            flex-wrap: wrap;
+
+            li {
+                width: 22%;
+                height: 54px;
+                margin-bottom: 5px;
+            }
+
+        }
+
+
+        h2.pageTitle {
+            margin-bottom: 50px;
+
+            span {
+                &.big {
+                    margin-bottom: 10px;
+                    @include rem(28);
+                }
+
+            }
+        }
+
+        .tags {
+            display: flex;
+            margin-bottom: 60px;
+
+            li a {
+                margin-right: 10px;
+                padding: 5px 10px;
+                border: solid #333 1px;
+                border-radius: 5px;
+                @include rem(10);
+            }
+        }
+
+
+    }
+
+
+
+}
+
+
+/* -----------------------------------------------------
+News詳細ページ
+----------------------------------------------------- */
+#singlePage {
+    #content {
+        padding: 40px 20px 120px;
+
+        .mv {
+            margin-bottom: 30px;
+        }
+
+        .title {
+            margin-bottom: 0;
+            @include rem(32);
+        }
+
+        .date {
+            color: #ccc;
+        }
+
+        .content {
+            margin-bottom: 60px;
+        }
+
+        @include sp {
+            padding: 30px 20px 80px;
+
+            .mv {
+                margin-bottom: 20px;
+            }
+
+            .title {
+                @include rem(28);
+            }
+
+            .content {
+                margin-bottom: 40px;
+            }
+        }
+    }
+}
+
+
+/* -----------------------------------------------------
+一覧ページ共通
+----------------------------------------------------- */
+#contentList {
+    margin: 40px auto 120px;
+
+    @include sp {
+        margin: 30px auto 60px;
+    }
+
+    &.wrap {
+        @include min (1280) {
+            max-width: 100%;
+            padding-right: 130px;
+            padding-left: 130px;
+        }
+    }
+
+    .titleWrap {
+        margin-bottom: 50px;
+
+
+        .secTitle {
+            @include rem(34);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        p.text {
+            @include rem(14);
+            line-height: 2;
+        }
+
+        @include sp {
+            margin-bottom: 30px;
+
+            .secTitle {
+                @include rem(28);
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            p.text {
+                line-height: 1.5;
+            }
+        }
+    }
+
+    .list {
+        @include flex;
+
+        &>li {
+            width: 32%;
+            margin-bottom: 40px;
+
+            img {
+                width: 100%;
+                object-fit: cover;
+                margin-bottom: 10px;
+            }
+
+            p {
+                @include rem(12);
+
+                &.title {
+                    margin-bottom: 10px;
+                }
+
+                &.date {
+                    color: #ccc;
+                }
+            }
+
+            ul {
+                @include flex;
+                justify-content: flex-start;
+
+                li {
+                    margin-right: 10px;
+                    margin-bottom: 3px;
+
+                    a {
+                        @include rem(12);
+                        color: #ccc;
+                    }
+                }
+            }
+        }
+
+        @include sp {
+            &>li {
+                width: 48%;
+                margin-bottom: 30px;
+
+                p {
+                    &.title {
+                        margin-bottom: 5px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* -----------------------------------------------------
+ニュース一覧ページ
+----------------------------------------------------- */
+#archivePage {
+    .cat {
+        @include flex;
+        justify-content: flex-start;
+        margin-bottom: 60px;
+
+        li {
+            &.active {
+                pointer-events: none;
+                text-decoration: underline;
+            }
+
+            a {
+                padding: 5px 0;
+                margin-right: 40px;
+                font-weight: bold;
+
+                @include sp() {
+                    margin-right: 20px;
+                }
+            }
+        }
+    }
+}
+
+/* -----------------------------------------------------
+プライバシーポリシー
+----------------------------------------------------- */
+#privacyPage {
+    #content {
+        padding-bottom: 80px;
+
+        * {
+            line-height: 2;
+            text-align: justify
+        }
+
+        h2 {
+            @include rem(32);
+            margin-bottom: 40px;
+        }
+
+        p,
+        ul {
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: underline;
+        }
+
+        .address {
+            span {
+                display: inline-block;
+                min-width: 70px;
+            }
+        }
+
+        @include sp {
+            padding-bottom: 60px;
+
+            * {
+                line-height: 1.8;
+                text-align: left;
+            }
+
+            h2 {
+                @include rem(28);
+                margin-bottom: 30px;
+            }
+
+            p,
+            ul {
+                margin-bottom: 30px;
+            }
+
+            h3 {
+                margin-bottom: 10px;
+            }
+
+        }
+    }
+}
+
+
+/* -----------------------------------------------------
+Recruit詳細ページ
+----------------------------------------------------- */
+
+#recruitSinglePage {
+
+    #content {
+
+        .title {
+            padding: 5px;
+
+            @include sp {
+                padding: 0;
+            }
+        }
+
+        h2.pageTitle {
+            margin-bottom: 60px;
+
+            span {
+                text-align: center;
+                display: table;
+                margin: 0 auto;
+
+                &.big {
+                    margin-bottom: 20px;
+                    @include rem(34);
+                }
+            }
+
+            @include sp {
+                margin-bottom: 40px;
+            }
+        }
+
+
+        .content {
+            margin-bottom: 80px;
+
+            .box {
+                margin-bottom: 30px;
+                border-bottom: solid 1px #bfbfbf;
+
+                [style="flex-basis:20%"] p {
+                    @include rem(29);
+                    text-align: left;
+                    line-height: 1.2;
+                    letter-spacing: 0.1rem;
+
+                    @include sp {
+                        @include rem(28);
+                        margin-bottom: 20px;
+                        letter-spacing: 0.05rem;
+                    }
+                }
+
+                &:first-child {
+                    padding-top: 30px;
+                    border-top: solid 1px #bfbfbf;
+                }
+            }
+
+        }
+
+        .gray_box {
+            background: #eee;
+            padding: 60px 0 80px;
+            margin: 0 0 100px;
+
+            @include sp {
+                padding: 40px 0 50px;
+            }
+
+            .apply {
+                text-align: center;
+                font-weight: bold;
+                @include rem(22);
+                margin: 0 20px 30px;
+
+                @include sp {
+                    @include rem(18);
+                    line-height: 1.5;
+                }
+            }
+
+            .btn {
+                @include sp {
+
+                    width: calc(100% - 40px);
+
+                    &::after {
+                        content: none;
+                    }
+                }
+            }
+        }
+    }
+
+    @include sp {
+
+        .box {
+            margin-bottom: 20px;
+            letter-spacing: 0.1rem;
+        }
+
+        h2.pageTitle {
+            margin-bottom: 50px;
+
+            span {
+                &.big {
+                    margin-bottom: 10px;
+                    @include rem(28);
+                }
+
+            }
+        }
+
+    }
+}
+
+/* -----------------------------------------------------
+Recruit一覧ページ
+----------------------------------------------------- */
+#recruitArchivePage {
+    .list {
+        li {
+            border-top: #ccc solid 1px;
+            margin-bottom: 0;
+
+            a {
+                padding: 30px 0 30px;
+
+                &:hover {
+                    opacity: 1;
+                }
+
+                .company {
+                    color: #487DB2;
+                    border: solid 1px #487DB2;
+                    padding: 3px 10px;
+                    display: inline-block;
+                    border-radius: 50px;
+                    margin-bottom: 20px;
+                }
+
+                .section {
+                    @include rem(16);
+                }
+
+                .name {
+                    @include rem(24);
+                    font-weight: bold;
+                    margin-bottom: 20px;
+                }
+
+                .info {
+                    letter-spacing: 0.1rem;
+                    line-height: 1.8;
+                    margin-bottom: 20px;
+                }
+
+                @include sp {
+                    padding: 20px 0 20px;
+
+                    .company {
+                        white-space: nowrap;
+                        @include rem(10);
+                        margin-bottom: 10px;
+                        letter-spacing: 0;
+                    }
+
+                    .section {
+                        white-space: nowrap;
+                        @include rem(10);
+                    }
+
+                    .name {
+                        @include rem(20);
+                        margin-bottom: 15px;
+                    }
+
+                    .info {
+                        letter-spacing: 0.05rem;
+                        line-height: 1.5;
+                        margin-bottom: 15px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* -----------------------------------------------------
+パンくず
+----------------------------------------------------- */
+.bread {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    align-items: center;
+
+    * {
+        line-height: 1 !important;
+    }
+
+    @include sp {
+        margin: 0 0 30px;
+    }
+}
+
+.bread li {
+    margin-right: 5px;
+    display: flex;
+    align-items: center;
+
+    &:not(:first-child) {
+        a {
+            margin: 0 5px 0 8px;
+        }
+    }
+}
+
+.bread li a {
+    text-decoration: none;
+    color: #0073aa;
+    display: flex;
+}
+
+.bread li a:hover {
+    text-decoration: underline;
+}
+
+.bread li img {
+    width: 16px;
+    height: 16px;
+    margin-right: 7px;
+}
+
+
+/* -----------------------------------------------------
+お問合せページ
+----------------------------------------------------- */
+#contactPage {
+    h2 {
+        @include rem(34);
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .text {
+        @include rem(14);
+        line-height: 2;
+        margin-bottom: 60px;
+    }
+
+    form {
+        margin-bottom: 120px;
+        max-width: 665px;
+        *{
+            @include rem(14);
+        }
+        .flex{
+            @include flex();
+            justify-content: space-between;
+            width: 100%;
+            .q{
+                width: 48%;
+                input{
+                    width: 100%;
+                }
+            }
+        }
+        .q {
+            margin-bottom: 30px
+        }
+
+        .title {
+            
+            margin-bottom: 10px;
+
+            .kome {
+                color: #0094dd;
+                margin-left: 7px;
+            }
+        }
+
+        input {
+            border: solid #ccc 1px;
+            padding: 6px 10px;
+            width: 48%;
+            @include max(480){
+                width: 100%;
+            }
+
+            &[type="radio"] {
+                width: unset;
+                padding: unset;
+                border: unset;
+
+                // ラジオボタン装飾
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 1px solid #333;
+                border-radius: 50%;
+                display: inline-block;
+                position: relative;
+                margin-right: 10px;
+
+                &::before {
+                    content: "";
+                    width: 10px;
+                    height: 10px;
+                    background-color: #0094dd;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    display: none;
+                }
+
+                &:checked::before {
+                    display: block;
+                }
+
+            }
+        }
+
+        .wpcf7-list-item {
+            margin: 0;
+            display: block;
+            
+            margin-bottom: 10px;
+            label{
+                display: flex;
+                align-items: center;
+                span{
+                    @include max(480){
+                        @include rem(13);
+                    }
+                }
+            }
+        }
+
+        textarea {
+            border: solid #ccc 1px;
+            width: 100%;
+            padding: 6px 10px;
+        }
+
+        // 送信する
+        button{
+            padding: 10px 40px;
+            &::after{
+                content: none;
+            }
+        }
+        // プライバシーポリシーに同意する
+        .privacySec{
+            .flex{
+                p{
+                    @include flex();
+                    align-items: center;
+                    margin-bottom: 10px;
+                }
+            }
+            a{
+                display: inline-block;
+                text-decoration: underline;
+                color: #0094dd;
+                text-decoration-color: #0094dd; /* 線の色 */
+            }
+        }
+        // お問合せ内容文字数カウント
+        .count{
+            text-align: right;
+        }
+    }
+}
+
+
+/* -----------------------------------------------------
+全幅Wrap
+----------------------------------------------------- */
+// @include min (1280){
+//     max-width: 100%;
+//     padding-right: 130px;
+//     padding-left: 130px;
+// }
+
+
+
+/* -----------------------------------------------------
+WP管理画面
+----------------------------------------------------- */
+@media screen and (max-width: 600px) {
+    #wpadminbar {
+        position: fixed !important;
+    }
+}
+
+/* -----------------------------------------------------
+レスポンシブ優先
+----------------------------------------------------- */
+.spOnly {
+    display: none;
+}
+
+
+
+@include sp {
+    .spOnly {
+        display: inline;
+    }
+
+    .pcOnly {
+        display: none;
+    }
+}
+
+
+/* -----------------------------------------------------
+アップ時削除
+----------------------------------------------------- */
+// ローカルフォント
+@font-face {
+    font-family: 'A-OTF-GothicBBBPro-Medium';
+    src: url('../fonts/A-OTF-GothicBBBPro-Medium.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'A-OTF-MidashiGoPro-MB31';
+    src: url('../fonts/A-OTF-MidashiGoPro-MB31.otf') format('opentype');
+}
